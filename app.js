@@ -84,3 +84,21 @@
   }
   render();
 })();
+// --- Google Drive авторизація ---
+const authorizeBtn = document.getElementById('authorize');
+const authStatus = document.getElementById('authStatus');
+
+authorizeBtn.addEventListener('click', () => {
+  const clientId = document.getElementById('googleClientId').value.trim();
+  const redirectUri = document.getElementById('redirectUri').value.trim();
+  const scope = 'https://www.googleapis.com/auth/drive.file';
+  const authUrl =
+    `https://accounts.google.com/o/oauth2/v2/auth?` +
+    `client_id=${encodeURIComponent(clientId)}` +
+    `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+    `&response_type=token&scope=${encodeURIComponent(scope)}` +
+    `&include_granted_scopes=true`;
+
+  authStatus.innerText = 'Відкриваю Google...';
+  window.location.href = authUrl;
+});
